@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edytuj album{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4 text-primary">Edytuj album</h1>
+
+    <div class="card shadow-sm p-4">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-success mt-3">Zapisz zmiany</button>
+        {{ form_end(form) }}
+    </div>
+
+    <a href="{{ path('app_music_album2_index') }}" class="btn btn-secondary mt-3">⬅ Powrót</a>
+{% endblock %}

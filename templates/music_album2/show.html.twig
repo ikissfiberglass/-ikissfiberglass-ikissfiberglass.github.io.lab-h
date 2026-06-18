@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Szczegóły albumu{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4 text-primary">Szczegóły albumu</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <p><strong>ID:</strong> {{ music_album2.id }}</p>
+            <p><strong>Tytuł:</strong> {{ music_album2.title }}</p>
+            <p><strong>Artysta:</strong> {{ music_album2.artist }}</p>
+            <p><strong>Rok:</strong> {{ music_album2.year }}</p>
+        </div>
+    </div>
+
+    <a href="{{ path('app_music_album2_index') }}" class="btn btn-secondary mt-3">⬅ Powrót</a>
+    <a href="{{ path('app_music_album2_edit', {'id': music_album2.id}) }}" class="btn btn-warning mt-3">Edytuj</a>
+{% endblock %}

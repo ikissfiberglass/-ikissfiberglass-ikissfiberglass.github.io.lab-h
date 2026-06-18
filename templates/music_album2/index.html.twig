@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lista albumów{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4 text-primary">Lista albumów</h1>
+
+    <a href="{{ path('app_music_album2_new') }}" class="btn btn-success mb-3">➕ Dodaj nowy album</a>
+
+    <table class="table table-striped table-hover shadow-sm">
+        <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Tytuł</th>
+            <th>Artysta</th>
+            <th>Rok</th>
+            <th>Akcje</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for album in music_album2s %}
+            <tr>
+                <td>{{ album.id }}</td>
+                <td>{{ album.title }}</td>
+                <td>{{ album.artist }}</td>
+                <td>{{ album.year }}</td>
+                <td>
+                    <a href="{{ path('app_music_album2_show', {'id': album.id}) }}" class="btn btn-sm btn-primary">Pokaż</a>
+                    <a href="{{ path('app_music_album2_edit', {'id': album.id}) }}" class="btn btn-sm btn-warning">Edytuj</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

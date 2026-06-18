@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New MusicAlbum2{% endblock %}
+
+{% block body %}
+    <h1>Create new MusicAlbum2</h1>
+
+    {{ include('music_album2/_form.html.twig') }}
+
+    <a href="{{ path('app_music_album2_index') }}">back to list</a>
+{% endblock %}
